@@ -54,11 +54,11 @@ Every agent plays every other agent in a round-robin. Each match is 5 games, and
 To add or remove competitors, edit the `agents` list in `tournament.py`. To change the match length, edit `GAMES_PER_MATCH`.
  
 ## Writing your own agent
- 
+
 1. Open `agents/student_agent.py`.
-2. Implement the move-selection method defined in `agents/base_agent.py`.
-3. Run `python run.py` to watch it play, then `python tournament.py` to see how it ranks against the benchmarks.
-## Project structure
+2. Give your agent a `name` (it appears on the tournament leaderboard).
+3. Implement `choose_move(self, state: GameState) -> int`. It receives the current game state and returns the column index to drop a piece in.
+4. Run `python run.py` to watch it play, then `python tournament.py` to see how it ranks against the benchmarks.
  
 ```
 agents/
