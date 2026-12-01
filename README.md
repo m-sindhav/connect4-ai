@@ -55,10 +55,14 @@ To add or remove competitors, edit the `agents` list in `tournament.py`. To chan
  
 ## Writing your own agent
 
-1. Open `agents/student_agent.py`.
-2. Give your agent a `name` (it appears on the tournament leaderboard).
-3. Implement `choose_move(self, state: GameState) -> int`. It receives the current game state and returns the column index to drop a piece in.
-4. Run `python run.py` to watch it play, then `python tournament.py` to see how it ranks against the benchmarks.
+1. Open `agents/student_agent.py`. It contains a simple example agent that plays the centre column when it can and otherwise the first legal move.
+2. Keep the `name` property (it appears on the tournament leaderboard) and rewrite `choose_move(self, state: GameState) -> int`.
+3. Your agent receives a `GameState` with three fields:
+   - `state.board`: the current board
+   - `state.current_player`: which player you are (1 or 2)
+   - `state.valid_moves`: a tuple of the columns you can legally play
+4. Return one of the valid columns as an integer. Columns are numbered 0 to 6 (7 columns, 6 rows).
+5. Run `python run.py` to watch it play, then `python tournament.py` to see how it ranks against the benchmarks.
  
 ```
 agents/
